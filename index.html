@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+{{/* <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,6 +56,432 @@
       padding-top: 1.5rem;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+  </style>
+</head> */}}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishal Fenn</title>
+  <style>
+    /* Basic page styling */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      color: #222;
+      background-color: #fafafa;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    /* Sticky top navigation (like Li Yifei) */
+   .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #eef3f8;              /* light grayish blue */
+      border-bottom: 1px solid #d6dee8;  /* subtle divider */
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar .name {
+      font-weight: 700;
+      font-size: 1.1em;
+      white-space: nowrap;
+      color: #1f2a36;   /* dark slate, very readable */
+    }
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: flex-end;
+    }
+    .topbar nav a {
+      color: #2c3e50;   /* dark blue-gray */
+      text-decoration: none;
+      font-size: 0.95em;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .topbar nav a:hover {
+      background: rgba(44, 62, 80, 0.08);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      margin-top: 10px;
+    }
+    header h1 {
+      font-size: 2.8em;
+      margin-bottom: 5px;
+    }
+    header h2 {
+      font-size: 1.3em;
+      color: #666;
+      margin-top: 5px;
+    }
+    .contact {
+      margin-top: 15px;
+    }
+    .contact a {
+      color: #0066cc;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 0.95em;
+    }
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    /* Profile section */
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+    .profile img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-right: 30px;
+    }
+    .profile .bio {
+      flex: 1;
+    }
+    .profile .bio p {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    /* Section headings */
+    section {
+      margin-bottom: 60px;
+    }
+    section { scroll-margin-top: 80px; }
+    #top { scroll-margin-top: 80px; } 
+
+    section h3 {
+      font-size: 1.8em;
+      margin-bottom: 25px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    /* Publication cards */
+    .pub {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .pub img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      margin-right: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .pub img:hover {
+      transform: scale(1.05);
+    }
+    .pub .pub-info {
+      flex: 1;
+    }
+    .pub .pub-title {
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 8px;
+    }
+    .pub .pub-authors {
+      color: #555;
+      margin-bottom: 5px;
+      font-size: 0.95em;
+    }
+    .pub .pub-venue {
+      color: #777;
+      font-size: 0.9em;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .pub .pub-links a {
+      color: #0066cc;
+      text-decoration: none;
+      margin-right: 12px;
+      font-size: 0.9em;
+    }
+    .pub .pub-links a:hover {
+      text-decoration: underline;
+    }
+    .pub .pub-desc {
+      margin-top: 10px;
+      font-size: 0.95em;
+    }
+
+    /* Education | Interests side-by-side */
+    #edu-interests {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    #edu-interests h3 {
+      font-size: 1.8em;
+      margin-bottom: 25px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+    @media (max-width: 800px) {
+      #edu-interests {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .education-item {
+      margin-bottom: 20px;
+    }
+    .education-item h4 {
+      margin-bottom: 5px;
+      font-size: 1.1em;
+      font-weight: bold;
+    }
+    .education-item .edu-detail {
+      color: #666;
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+
+    /* Interests list */
+    .interests-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .interests-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Experience section */
+    .experience-item {
+      margin-bottom: 20px;
+    }
+    .experience-item h4 {
+      margin-bottom: 5px;
+      font-size: 1.1em;
+      font-weight: bold;
+    }
+    .experience-item .exp-detail {
+      color: #666;
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+    .experience-item p {
+      margin-bottom: 10px;
+      font-size: 0.95em;
+    }
+
+    /* Academic service + News */
+    .service-block ul{
+      margin: 0;
+      padding-left: 18px;
+    }
+    .service-block li{
+      margin-bottom: 10px;
+    }
+    /* News: use icon instead of bullet */
+    .news-block ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    .news-block li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 10px;
+    }
+    .news-block li::before {
+      content: "📢";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    /* Publication sub-groups, venue badges, equal-contribution note */
+    .pub-group {
+      font-size: 1.2em;
+      color: #2c3e50;
+      margin: 10px 0 20px 0;
+    }
+    .badge {
+      display: inline-block;
+      font-style: normal;
+      font-size: 0.8em;
+      font-weight: bold;
+      color: #fff;
+      background: #2c6e9b;
+      border-radius: 4px;
+      padding: 1px 7px;
+      margin-right: 6px;
+    }
+    .badge.preprint { background: #7a8794; }
+    .eq-note {
+      color: #777;
+      font-size: 0.85em;
+    }
+    .abstract-list li { margin-bottom: 8px; font-size: 0.95em; }
+    /* Publication topics */
+    .topic-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: -5px 0 30px 0; }
+    .topic-nav a { font-size: 0.85em; color: #2c3e50; background: #eef3f8; border: 1px solid #d6dee8;
+                   border-radius: 14px; padding: 3px 12px; text-decoration: none; }
+    .topic-nav a:hover { background: #e1e9f2; }
+    .pub-topic { border-left: 4px solid #2c6e9b; padding-left: 10px; margin-top: 35px; scroll-margin-top: 80px; }
+    .topic-desc { color: #666; font-size: 0.92em; margin: -12px 0 25px 14px; }
+    /* Talks & presentations */
+    .talk-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 25px 0;
+    }
+    .talk-list li {
+      margin-bottom: 14px;
+      padding-left: 14px;
+      border-left: 3px solid #d6dee8;
+    }
+    .talk-list .talk-date {
+      color: #666;
+      font-size: 0.9em;
+    }
+    .talk-list .talk-where {
+      color: #777;
+      font-style: italic;
+      font-size: 0.9em;
+    }
+    .upcoming-tag {
+      display: inline-block;
+      font-size: 0.75em;
+      font-weight: bold;
+      color: #8a5a00;
+      background: #fff3d6;
+      border: 1px solid #f0d28c;
+      border-radius: 4px;
+      padding: 0 6px;
+      margin-left: 6px;
+    }
+
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid #ddd;
+      color: #777;
+      font-size: 0.85em;
+    }
+
+    /* Tablet: keep nav on one line and photo aligned with bio */
+    @media (min-width: 701px) and (max-width: 900px) {
+      .topbar-inner { padding: 10px 20px; }
+      .topbar nav { gap: 2px; flex-wrap: nowrap; }
+      .topbar nav a { font-size: 0.9em; padding: 6px 6px; white-space: nowrap; }
+      .profile { align-items: flex-start; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 700px) {
+      .topbar-inner { padding: 10px 16px; }
+      .container { padding: 20px 16px; }
+
+      .profile {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .profile img {
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: 100%;
+        height: auto;
+      }
+      .pub {
+        flex-direction: column;
+      }
+      .pub img {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+
+      /* Mobile: compact sticky header — name on top, one swipeable row of links */
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 8px 0 6px 0;
+      }
+      .topbar .name { padding: 0 16px; font-size: 1.05em; }
+      .topbar nav {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 10px;
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+                mask-image: linear-gradient(to right, #000 88%, transparent);
+      }
+      .topbar nav::-webkit-scrollbar { display: none; }
+      .topbar nav a { white-space: nowrap; flex-shrink: 0; padding: 6px 8px; }
+      section, #top { scroll-margin-top: 90px; }
+
+      /* Mobile: header */
+      header { margin-bottom: 28px; }
+      header h1 { font-size: 2.1em; margin-top: 10px; }
+      header h2 { font-size: 1.05em; line-height: 1.45; }
+      .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; }
+      .contact a { white-space: nowrap; margin: 0 8px; }
+
+      /* Mobile: profile photo as a centered portrait instead of full-bleed */
+      .profile { align-items: center; margin-bottom: 36px; }
+      .profile img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        margin-bottom: 20px;
+      }
+      .profile .bio p { text-align: left; }
+
+      /* Mobile: tighter sections and headings */
+      section, #edu-interests { margin-bottom: 40px; }
+      #edu-interests { gap: 10px; }
+      section h3, #edu-interests h3 { font-size: 1.45em; margin-bottom: 18px; }
+      .pub { margin-bottom: 32px; }
+      .pub img { max-width: 100%; }
+      .pub img:hover { transform: none; }
+      .pub-info, .bio, .news-block li, .talk-list li { overflow-wrap: break-word; }
+      .topic-desc { margin-left: 0; }
+      .pub-topic { margin-top: 25px; }
+      .talk-list li { padding-left: 12px; }
+      .news-block li { padding-left: 26px; }
     }
   </style>
 </head>
