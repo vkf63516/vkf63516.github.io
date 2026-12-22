@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishal Fenn — Personal Website</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    nav a {
+      margin-right: 1.25rem;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      margin-bottom: 2.5rem;
+    }
+    h1, h2 {
+      line-height: 1.25;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-top: -0.5rem;
+    }
+    .item {
+      margin-bottom: 1.25rem;
+    }
+    .item-title {
+      font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Your Name</h1>
+    <p class="subtitle">Your Role / Research Focus / Tagline</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        Write a brief summary of who you are, what you work on, and your background. 
+        Keep it concise and focused on your main interests.
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="item">
+        <div class="item-title"><a href="https://github.com" target="_blank" rel="noopener noreferrer">Project One</a></div>
+        <p>Short description of what this project does and the tools used to build it.</p>
+      </div>
+      <div class="item">
+        <div class="item-title"><a href="https://github.com" target="_blank" rel="noopener noreferrer">Project Two</a></div>
+        <p>Short description of a second project or technical achievement.</p>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications / Writing</h2>
+      <ul>
+        <li>
+          <strong>Paper or Article Title</strong> — Venue or Year. 
+          [<a href="#">Link</a>] [<a href="#">Code</a>]
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        Email: <a href="mailto:you@example.com">you@example.com</a><br>
+        Links: 
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> · 
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a> · 
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Your Name</p>
+  </footer>
+
+</body>
+</html>
